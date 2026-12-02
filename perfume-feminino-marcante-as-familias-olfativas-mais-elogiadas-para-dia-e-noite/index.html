@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume Feminino Marcante: As Famílias Olfativas Mais Elogiadas para Dia e Noite - Esmaltes Dote</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://esmaltesdote.com.br/perfume-feminino-marcante-as-familias-olfativas-mais-elogiadas-para-dia-e-noite/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/ico.JPG" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/ico.JPG">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/logo-dote.webp" alt="Esmaltes Dote">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Esmaltes Dote
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/blog/" style="color:#ffffff;">Blog</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/blog/">Blog</a>
+        
+            <a href="/categoria/beleza/">Beleza</a>
+        
+            <a href="/categoria/maquiagem/">Maquiagem</a>
+        
+            <a href="/categoria/moda/">Moda</a>
+        
+            <a href="/categoria/so-para-eles/">Só para Eles</a>
+        
+            <a href="/categoria/unhas/">Unhas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Perfume Feminino Marcante: As Famílias Olfativas Mais Elogiadas para Dia e Noite</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/maria-miranda/" style="color: var(--accent-color);">Maria Miranda</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-12-02" style="color: var(--text-muted);">
+                        02/12/2026 00:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/perfume-feminino-marcante-as-familias-olfativas-mais-elogiadas-para-dia-e-noite.webp?v=1795789419" alt="Perfume Feminino Marcante: As Famílias Olfativas Mais Elogiadas para Dia e Noite">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>A escolha de uma fragr&acirc;ncia pode transformar completamente a presen&ccedil;a e a personalidade de uma mulher. Um aroma marcante tem o poder de deixar uma impress&atilde;o duradoura, seja em um encontro casual ou em uma ocasi&atilde;o especial &agrave; noite. Com tantas op&ccedil;&otilde;es dispon&iacute;veis, entender as <strong>fam&iacute;lias olfativas</strong> pode ser a chave para encontrar aquele perfume que combina perfeitamente com o estilo de vida e as prefer&ecirc;ncias pessoais.</p>
+<p>O conceito de <a href="https://universodoperfume.com.br/collections/perfumes-femininos" target="_blank" rel="noopener">perfume feminino</a> envolve n&atilde;o apenas a fragr&acirc;ncia em si, mas tamb&eacute;m a capacidade de expressar emo&ccedil;&otilde;es e sensa&ccedil;&otilde;es. O aroma certo &eacute; capaz de revelar delicadeza, sensualidade, for&ccedil;a ou frescor, dependendo da composi&ccedil;&atilde;o das notas que o formam. Para ajudar na escolha, &eacute; fundamental conhecer as caracter&iacute;sticas das principais fam&iacute;lias olfativas e como elas se encaixam em diferentes momentos do dia.</p>
+<h2>O Que S&atilde;o Fam&iacute;lias Olfativas?</h2>
+<p>As fam&iacute;lias olfativas s&atilde;o classifica&ccedil;&otilde;es que agrupam perfumes com caracter&iacute;sticas arom&aacute;ticas semelhantes. Essa categoriza&ccedil;&atilde;o facilita a compreens&atilde;o do perfil de cada fragr&acirc;ncia, orientando na escolha de um aroma que combine com a ocasi&atilde;o ou o estilo pessoal.</p>
+<p>As principais fam&iacute;lias olfativas podem ser divididas em grupos amplos, como c&iacute;tricas, florais, orientais, amadeiradas, arom&aacute;ticas e gourmand. Cada uma delas possui nuances espec&iacute;ficas que influenciam diretamente a percep&ccedil;&atilde;o olfativa e o impacto que a fragr&acirc;ncia causa.</p>
+<h2>Fam&iacute;lias Olfativas Para O Dia: Frescor E Leveza</h2>
+<p>Durante o dia, a prefer&ecirc;ncia costuma ser por aromas mais leves e refrescantes, que proporcionem sensa&ccedil;&atilde;o de bem-estar sem se tornarem invasivos. As fam&iacute;lias olfativas indicadas para esses momentos valorizam a sutileza e a naturalidade.</p>
+<h3>C&iacute;tricas: Energia e Vitalidade</h3>
+<p>As fragr&acirc;ncias c&iacute;tricas s&atilde;o conhecidas pelo frescor vibrante que trazem. Com notas de lim&atilde;o, laranja, bergamota, grapefruit e mandarina, esses perfumes evocam uma sensa&ccedil;&atilde;o de limpeza e vivacidade. S&atilde;o escolhas perfeitas para o ambiente de trabalho, passeios ao ar livre e compromissos informais.</p>
+<p>Al&eacute;m do frescor, as notas c&iacute;tricas ajudam a despertar os sentidos, tornando o perfume ideal para quem busca um aroma estimulante e leve. Por serem refrescantes, n&atilde;o pesam nem incomodam em dias quentes, o que aumenta sua popularidade para uso diurno.</p>
+<h3>Florais: Delicadeza e Feminilidade</h3>
+<p>As fragr&acirc;ncias florais s&atilde;o cl&aacute;ssicas e vers&aacute;teis, compostas por notas de rosas, jasmim, l&iacute;rios, violetas e outras flores. Elas transmitem uma sensa&ccedil;&atilde;o de suavidade e romantismo, tornando-se escolhas tradicionais para quem deseja um aroma elegante, por&eacute;m discreto.</p>
+<p>No contexto diurno, os florais mais leves, como os que t&ecirc;m presen&ccedil;a de pe&ocirc;nia ou flor de laranjeira, s&atilde;o muito apreciados. Esse tipo de aroma real&ccedil;a a feminilidade sem exageros, perfeito para ambientes sociais ou profissionais.</p>
+<h3>Arom&aacute;ticas: Frescor e Naturalidade</h3>
+<p>Perfumes que pertencem &agrave; fam&iacute;lia arom&aacute;tica destacam-se pelo uso de ervas, especiarias leves e notas verdes. Alecrim, lavanda, tomilho e manjeric&atilde;o s&atilde;o alguns dos ingredientes comuns. Essas fragr&acirc;ncias oferecem um frescor herbal e natural, ideal para quem busca algo diferente, mas sem abrir m&atilde;o da suavidade.</p>
+<p>A combina&ccedil;&atilde;o desses elementos cria perfumes vers&aacute;teis, que funcionam bem em situa&ccedil;&otilde;es cotidianas e atividades ao ar livre, conferindo uma sensa&ccedil;&atilde;o de equil&iacute;brio e bem-estar.</p>
+<h2>Fam&iacute;lias Olfativas Para A Noite: Sofistica&ccedil;&atilde;o E Sensualidade</h2>
+<p>&Agrave; medida que o dia avan&ccedil;a para a noite, a prefer&ecirc;ncia por aromas mais intensos e marcantes cresce. Para eventos sociais, jantares ou encontros especiais, fragr&acirc;ncias com maior profundidade e complexidade s&atilde;o as mais indicadas.</p>
+<h3>Orientais: Mist&eacute;rio e Paix&atilde;o</h3>
+<p>A fam&iacute;lia oriental &eacute; conhecida por sua riqueza e intensidade. Com notas de baunilha, &acirc;mbar, incenso, especiarias quentes e madeiras preciosas, esses perfumes evocam sensa&ccedil;&otilde;es de <strong>luxo</strong>, sofistica&ccedil;&atilde;o e sedu&ccedil;&atilde;o.</p>
+<p>S&atilde;o ideais para quem deseja um aroma envolvente e que deixe uma marca inesquec&iacute;vel. O oriental combina perfeitamente com ambientes noturnos e climas mais frios, pois sua complexidade pode ser excessiva durante o dia ou em temperaturas elevadas.</p>
+<h3>Amadeiradas: Eleg&acirc;ncia e For&ccedil;a</h3>
+<p>As fragr&acirc;ncias amadeiradas trazem notas de cedro, s&acirc;ndalo, vetiver e patchouli. Essa fam&iacute;lia &eacute; sin&ocirc;nimo de eleg&acirc;ncia e personalidade forte. Perfumes amadeirados s&atilde;o vers&aacute;teis, podendo ser usados tanto em eventos formais quanto em encontros mais descontra&iacute;dos.</p>
+<p>Para as noites, a profundidade das notas amadeiradas d&aacute; uma sensa&ccedil;&atilde;o de aconchego e maturidade, sendo muito elogiada por quem deseja transmitir confian&ccedil;a e charme.</p>
+<h3>Gourmand: Do&ccedil;ura e Tenta&ccedil;&atilde;o</h3>
+<p>Os perfumes gourmand s&atilde;o marcados por notas comest&iacute;veis, como chocolate, caramelo, baunilha, caf&eacute; e frutas secas. Eles despertam sensa&ccedil;&otilde;es de conforto e prazer, tornando-se extremamente atraentes para a noite.</p>
+<p>A combina&ccedil;&atilde;o entre a do&ccedil;ura e a intensidade torna esses aromas perfeitos para momentos em que a mulher quer se sentir envolvente e memor&aacute;vel. O gourmand &eacute; uma escolha ousada e moderna, muito apreciada por quem n&atilde;o tem medo de expressar sua personalidade atrav&eacute;s do perfume.</p>
+<h2>Como Escolher O Aroma Ideal Para Cada Ocasi&atilde;o</h2>
+<p>A escolha do perfume deve levar em considera&ccedil;&atilde;o n&atilde;o apenas a prefer&ecirc;ncia pessoal, mas tamb&eacute;m o ambiente e o momento do dia. Um aroma muito intenso pode ser inadequado para o trabalho, enquanto um perfume suave pode passar despercebido em um evento noturno.</p>
+<h3>Avalie o Clima e a Temperatura</h3>
+<p>O clima &eacute; um fator determinante na escolha da fragr&acirc;ncia. Perfumes leves e frescos s&atilde;o mais indicados para dias quentes, enquanto aromas mais densos e quentes funcionam melhor em temperaturas baixas.</p>
+<h3>Considere a Durabilidade e Fixa&ccedil;&atilde;o</h3>
+<p>A fixa&ccedil;&atilde;o do perfume tamb&eacute;m influencia na escolha. Para o dia, pode ser interessante optar por fragr&acirc;ncias com menor intensidade, que n&atilde;o se tornem cansativas com o passar das horas. J&aacute; para a noite, op&ccedil;&otilde;es com maior durabilidade garantem que o aroma permane&ccedil;a presente durante toda a ocasi&atilde;o.</p>
+<h3>Teste Antes de Comprar</h3>
+<p>Experimentar a fragr&acirc;ncia na pele &eacute; essencial, pois o perfume pode reagir de maneira diferente em cada pessoa. A combina&ccedil;&atilde;o com o pH da pele, a alimenta&ccedil;&atilde;o e at&eacute; mesmo o humor podem alterar a percep&ccedil;&atilde;o do aroma.</p>
+<h2>Dicas Para Potencializar O Uso Da Fragr&acirc;ncia</h2>
+<p>Al&eacute;m da escolha da fam&iacute;lia olfativa, alguns cuidados podem ajudar a tornar o aroma ainda mais marcante e agrad&aacute;vel.</p>
+<p>- <strong>Hidrate a pele</strong>: A pele hidratada fixa melhor o perfume, prolongando sua dura&ccedil;&atilde;o.</p>
+<p>- <strong>Aplique nos pontos de pulsa&ccedil;&atilde;o</strong>: Pesco&ccedil;o, pulsos, atr&aacute;s das orelhas e dobra dos cotovelos s&atilde;o locais que potencializam a difus&atilde;o do aroma.</p>
+<p>- <strong>N&atilde;o exagere na quantidade</strong>: O perfume marcante n&atilde;o precisa ser aplicado em excesso para causar impacto.</p>
+<p>- <strong>Reaplique quando necess&aacute;rio</strong>: Para eventos longos, leve um frasco pequeno para retoques discretos.</p>
+<h2>Perfumes Ic&ocirc;nicos Que Representam Cada Fam&iacute;lia Olfativa</h2>
+<p>Conhecer exemplos de fragr&acirc;ncias famosas pode ajudar a identificar o estilo preferido e facilitar a compra.</p>
+<h3>C&iacute;tricas</h3>
+<p>- <strong>Acqua di Parma Colonia</strong>: Cl&aacute;ssico e refrescante, perfeito para quem busca eleg&acirc;ncia e leveza.</p>
+<p>- <strong>Dior Eau Sauvage</strong>: Combina notas c&iacute;tricas com um toque arom&aacute;tico, ideal para o dia a dia.</p>
+<h3>Florais</h3>
+<p>- <strong>Chanel No. 5</strong>: O floral alde&iacute;dico por excel&ecirc;ncia, elegante e atemporal.</p>
+<p>- <strong>Marc Jacobs Daisy</strong>: Jovem, leve e cheio de frescor floral.</p>
+<h3>Arom&aacute;ticas</h3>
+<p>- <strong>Herm&egrave;s Un Jardin sur le Nil</strong>: Uma fragr&acirc;ncia fresca com nuances verdes e herbais.</p>
+<p>- <strong>Guerlain Vetiver</strong>: Cl&aacute;ssico arom&aacute;tico, sofisticado e natural.</p>
+<h3>Orientais</h3>
+<p>- <strong>Yves Saint Laurent Opium</strong>: Intenso e sedutor, com notas picantes e ambaradas.</p>
+<p>- <strong>Guerlain Shalimar</strong>: Um dos orientais mais famosos, rico e envolvente.</p>
+<h3>Amadeiradas</h3>
+<p>- <strong>Tom Ford Black Orchid</strong>: Profundo e misterioso, com notas amadeiradas e florais.</p>
+<p>- <strong>Dolce &amp; Gabbana The One</strong>: Elegante, com presen&ccedil;a marcante de madeiras nobres.</p>
+<h3>Gourmand</h3>
+<p>- <strong>Prada Candy</strong>: Doce e sofisticado, com baunilha e caramelo.</p>
+<p>- <strong>Viktor &amp; Rolf Flowerbomb</strong>: Combina do&ccedil;ura e intensidade floral.</p>
+<h2>A Influ&ecirc;ncia Do Perfume Na Autoestima E Na Comunica&ccedil;&atilde;o N&atilde;o Verbal</h2>
+<p>Um aroma marcante &eacute; capaz de influenciar n&atilde;o apenas a percep&ccedil;&atilde;o dos outros, mas tamb&eacute;m o estado emocional de quem o utiliza. A escolha do perfume pode fortalecer a autoestima, aumentar a confian&ccedil;a e ajudar na express&atilde;o da personalidade.</p>
+<p>Al&eacute;m disso, o cheiro funciona como uma forma de comunica&ccedil;&atilde;o invis&iacute;vel e poderosa, capaz de atrair elogios, despertar mem&oacute;rias e criar conex&otilde;es emocionais. Por isso, investir em uma fragr&acirc;ncia que valorize essas qualidades faz toda a diferen&ccedil;a.</p>
+<h2>Conclus&atilde;o</h2>
+<p>Selecionar uma fragr&acirc;ncia marcante envolve conhecer e apreciar as nuances das fam&iacute;lias olfativas. Aromas frescos e leves s&atilde;o ideais para o dia, enquanto notas intensas e sofisticadas ganham destaque &agrave; noite. Entender essas caracter&iacute;sticas permite escolher um perfume que n&atilde;o apenas complemente o visual, mas que tamb&eacute;m traduza emo&ccedil;&otilde;es e estilo pessoal.</p>
+<p>A harmonia entre o aroma, o momento e a personalidade &eacute; capaz de transformar a experi&ecirc;ncia do uso da fragr&acirc;ncia em algo &uacute;nico e memor&aacute;vel. Portanto, dedicar aten&ccedil;&atilde;o a essa escolha &eacute; fundamental para quem deseja deixar sua marca por onde passar.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        <div class="gs-footer__description" style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted); font-size: 0.95rem; font-family: var(--font-ui);">
+            Um espaço dedicado a compartilhar dicas para mulheres !
+        </div>
+        
+        
+        <div class="gs-footer__copyright">
+            <p>@2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bíblia Sagrada Comprar: Principais Versões, Acabamentos e Onde Adquirir com Segurança - Esmaltes Dote</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://esmaltesdote.com.br/biblia-sagrada-comprar-principais-versoes-acabamentos-e-onde-adquirir-com-seguranca/" />
+    
+    
+    
+    
+    <link rel="icon" href="/static/uploads/ico.JPG" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/static/uploads/ico.JPG">
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <img src="/static/uploads/logo-dote.webp" alt="Esmaltes Dote">
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Esmaltes Dote
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/blog/" style="color:#ffffff;">Blog</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/blog/">Blog</a>
+        
+            <a href="/categoria/beleza/">Beleza</a>
+        
+            <a href="/categoria/maquiagem/">Maquiagem</a>
+        
+            <a href="/categoria/moda/">Moda</a>
+        
+            <a href="/categoria/so-para-eles/">Só para Eles</a>
+        
+            <a href="/categoria/unhas/">Unhas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Bíblia Sagrada Comprar: Principais Versões, Acabamentos e Onde Adquirir com Segurança</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/maria-miranda/" style="color: var(--accent-color);">Maria Miranda</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-10-27" style="color: var(--text-muted);">
+                        27/10/2026 13:43
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/biblia-sagrada-comprar-principais-versoes-acabamentos-e-onde-adquirir-com-seguranca.webp?v=1793108596" alt="Bíblia Sagrada Comprar: Principais Versões, Acabamentos e Onde Adquirir com Segurança">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>A B&iacute;blia &eacute;, sem d&uacute;vida, uma das obras mais influentes e lidas no mundo inteiro. Com diferentes tradu&ccedil;&otilde;es, estilos e formatos, ela atende a diversas necessidades e prefer&ecirc;ncias dos leitores. Quem deseja adquirir um exemplar para estudo, leitura di&aacute;ria ou para presentear, deve conhecer as op&ccedil;&otilde;es dispon&iacute;veis no mercado. A express&atilde;o <a href="http://varejo.casapublicadorapaulista.com.br/" target="_blank" rel="noopener">B&iacute;blia sagrada comprar</a> &eacute; muito buscada por pessoas que querem garantir uma edi&ccedil;&atilde;o de qualidade e adequada ao seu prop&oacute;sito.</p>
+<p>Este conte&uacute;do detalha as principais vers&otilde;es da B&iacute;blia, os tipos de acabamento que valorizam o produto, al&eacute;m de indicar onde &eacute; poss&iacute;vel adquirir a B&iacute;blia com seguran&ccedil;a, evitando fraudes ou produtos de baixa qualidade.</p>
+<h2>Principais Vers&otilde;es Da B&iacute;blia</h2>
+<p>A escolha da vers&atilde;o da B&iacute;blia &eacute; fundamental para que a leitura seja clara, compreens&iacute;vel e adequada ao estilo do leitor. Existem diversas tradu&ccedil;&otilde;es, cada uma com caracter&iacute;sticas pr&oacute;prias, que influenciam na interpreta&ccedil;&atilde;o e compreens&atilde;o do texto sagrado.</p>
+<h3>Almeida Revista e Atualizada (ARA)</h3>
+<p>A <strong>Almeida Revista e Atualizada</strong> &eacute; uma das vers&otilde;es mais tradicionais e populares no Brasil. Ela mant&eacute;m a fidelidade ao texto original em hebraico, aramaico e grego, com uma linguagem que equilibra o cl&aacute;ssico e o moderno. Esta vers&atilde;o &eacute; muito utilizada em cultos evang&eacute;licos e estudos b&iacute;blicos.</p>
+<h3>Almeida Revista e Corrigida (ARC)</h3>
+<p>A <strong>Almeida Revista e Corrigida</strong> &eacute; a vers&atilde;o mais antiga das tradu&ccedil;&otilde;es Almeida, com uma linguagem mais formal e tradicional. Ideal para quem aprecia um texto mais cl&aacute;ssico, ela &eacute; muito utilizada em ambientes lit&uacute;rgicos e por leitores que valorizam a tradi&ccedil;&atilde;o.</p>
+<h3>Nova Vers&atilde;o Internacional (NVI)</h3>
+<p>A <strong>Nova Vers&atilde;o Internacional</strong> &eacute; uma tradu&ccedil;&atilde;o contempor&acirc;nea, que busca clareza e fluidez, facilitando o entendimento para o p&uacute;blico atual. &Eacute; recomendada para quem est&aacute; come&ccedil;ando a ler a B&iacute;blia ou para quem prefere uma linguagem mais acess&iacute;vel.</p>
+<h3>B&iacute;blia de Jerusal&eacute;m</h3>
+<p>Considerada uma das tradu&ccedil;&otilde;es mais respeitadas no meio acad&ecirc;mico, a <strong>B&iacute;blia de Jerusal&eacute;m</strong> possui notas explicativas detalhadas e um texto que busca precis&atilde;o hist&oacute;rica e teol&oacute;gica. &Eacute; muito usada por estudiosos, te&oacute;logos e estudantes.</p>
+<h3>Tradu&ccedil;&atilde;o Brasileira (TB)</h3>
+<p>A <strong>Tradu&ccedil;&atilde;o Brasileira</strong> &eacute; uma vers&atilde;o com linguagem clara e simples, bastante utilizada em igrejas evang&eacute;licas. &Eacute; uma &oacute;tima op&ccedil;&atilde;o para leituras em fam&iacute;lia e para quem deseja uma B&iacute;blia pr&aacute;tica para o dia a dia.</p>
+<h3>Outras vers&otilde;es populares</h3>
+<p>Al&eacute;m das citadas, h&aacute; vers&otilde;es como a <strong>B&iacute;blia na Linguagem de Hoje (BLH)</strong>, ideal para crian&ccedil;as e jovens, e a <strong>B&iacute;blia Cat&oacute;lica</strong>, que inclui os livros deuterocan&ocirc;nicos, muito procurada por fi&eacute;is da Igreja Cat&oacute;lica.</p>
+<h2>Acabamentos E Formatos Dispon&iacute;veis</h2>
+<p>A qualidade e o acabamento da B&iacute;blia s&atilde;o aspectos essenciais que fazem a diferen&ccedil;a no uso e na durabilidade do livro. Existem v&aacute;rias op&ccedil;&otilde;es que ajudam a escolher um exemplar que combine com a rotina e prefer&ecirc;ncias do leitor.</p>
+<h3>Capa comum, dura e couro</h3>
+<p>- <strong>Capa comum</strong>: mais acess&iacute;vel, &eacute; feita geralmente em papel cart&atilde;o ou materiais simples. Ideal para quem busca uma B&iacute;blia econ&ocirc;mica.</p>
+<p>- <strong>Capa dura</strong>: oferece maior resist&ecirc;ncia, protegendo o livro contra danos e facilitando o manuseio. Muito usada em edi&ccedil;&otilde;es de estudo e vers&otilde;es mais sofisticadas.</p>
+<p>- <strong>Capa de couro ou couro sint&eacute;tico</strong>: al&eacute;m de elegante, proporciona durabilidade e conforto ao segurar o livro. &Eacute; uma das op&ccedil;&otilde;es mais procuradas para presentes ou uso frequente.</p>
+<h3>Tamanhos e portabilidade</h3>
+<p>As B&iacute;blias podem ser encontradas em diversos tamanhos, desde vers&otilde;es pocket, que cabem no bolso, at&eacute; edi&ccedil;&otilde;es grandes, com letras ampliadas para facilitar a leitura.</p>
+<p>- <strong>Pocket</strong>: ideal para quem deseja carregar a B&iacute;blia para qualquer lugar.</p>
+<p>- <strong>Mediana</strong>: tamanho padr&atilde;o, muito confort&aacute;vel para leitura em casa ou na igreja.</p>
+<p>- <strong>Letra grande</strong>: indicada para pessoas com dificuldades visuais, garantindo conforto e clareza.</p>
+<h3>Letras e tipografia</h3>
+<p>A legibilidade &eacute; um dos fatores que impacta diretamente na experi&ecirc;ncia de leitura. Por isso, muitas B&iacute;blias oferecem letras ampliadas, tipografias claras e espa&ccedil;os adequados entre as linhas para facilitar a compreens&atilde;o do texto.</p>
+<h3>Recursos extras</h3>
+<p>Muitas B&iacute;blias v&ecirc;m acompanhadas de recursos que enriquecem o estudo e a leitura, como:</p>
+<p>- Mapas b&iacute;blicos</p>
+<p>- Concord&acirc;ncia</p>
+<p>- Dicion&aacute;rio b&iacute;blico</p>
+<p>- Notas explicativas</p>
+<p>- Planos de leitura</p>
+<p>Esses elementos agregam valor ao exemplar, tornando-o uma ferramenta completa para quem deseja se aprofundar na Palavra.</p>
+<h2>Onde Adquirir Com Seguran&ccedil;a</h2>
+<p>A compra de uma B&iacute;blia deve ser feita com aten&ccedil;&atilde;o para garantir autenticidade, qualidade e bom atendimento. Existem diversos canais confi&aacute;veis para adquirir uma B&iacute;blia f&iacute;sica ou digital.</p>
+<h3>Livrarias especializadas e lojas f&iacute;sicas</h3>
+<p>As livrarias crist&atilde;s especializadas s&atilde;o &oacute;timas op&ccedil;&otilde;es, pois oferecem uma variedade de vers&otilde;es, acabamentos e orienta&ccedil;&otilde;es. Al&eacute;m disso, a compra presencial permite manusear o produto antes de fechar neg&oacute;cio.</p>
+<h3>Plataformas online confi&aacute;veis</h3>
+<p>Comprar pela internet &eacute; pr&aacute;tico e seguro, desde que o consumidor escolha lojas com boa reputa&ccedil;&atilde;o e pol&iacute;ticas claras de troca e devolu&ccedil;&atilde;o. Algumas das maiores e mais confi&aacute;veis lojas online no Brasil incluem:</p>
+<p>- <strong>Amazon</strong>: ampla variedade de vers&otilde;es, pre&ccedil;os competitivos e avalia&ccedil;&otilde;es de outros compradores.</p>
+<p>- <strong>Saraiva</strong>: tradi&ccedil;&atilde;o no mercado editorial, com uma se&ccedil;&atilde;o dedicada a livros religiosos.</p>
+<p>- <strong>Livraria Cultura</strong>: oferece v&aacute;rias edi&ccedil;&otilde;es e promo&ccedil;&otilde;es regulares.</p>
+<p>- <strong>Lojas especializadas crist&atilde;s online</strong>: diversas delas t&ecirc;m foco exclusivo em literatura religiosa e B&iacute;blias.</p>
+<h3>Orienta&ccedil;&otilde;es para evitar fraudes</h3>
+<p>- Verifique sempre a proced&ecirc;ncia do vendedor.</p>
+<p>- Observe as avalia&ccedil;&otilde;es e feedbacks de outros compradores.</p>
+<p>- Prefira pagamentos por meios seguros e evite links suspeitos.</p>
+<p>- Desconfie de pre&ccedil;os muito abaixo do mercado, que podem indicar produtos falsificados ou de baixa qualidade.</p>
+<h3>Comprar B&iacute;blia digital: vantagens e cuidados</h3>
+<p>As vers&otilde;es digitais da B&iacute;blia s&atilde;o uma alternativa pr&aacute;tica para quem gosta de ler em dispositivos eletr&ocirc;nicos. Existem aplicativos oficiais e lojas digitais que vendem vers&otilde;es autorizadas, garantindo a fidelidade do conte&uacute;do.</p>
+<p>- Vantagens: portabilidade, pesquisa r&aacute;pida, anota&ccedil;&otilde;es e marca&ccedil;&otilde;es digitais.</p>
+<p>- Cuidados: sempre baixar apps confi&aacute;veis e evitar vers&otilde;es piratas.</p>
+<h2>Como Escolher A B&iacute;blia Ideal Para Voc&ecirc;</h2>
+<p>Selecionar o exemplar perfeito depende do objetivo e do perfil de quem ir&aacute; us&aacute;-lo. Para estudo aprofundado, vers&otilde;es com notas de rodap&eacute; e recursos extras s&atilde;o indicadas. Para leitura devocional, tradu&ccedil;&otilde;es mais acess&iacute;veis e vers&otilde;es com letra ampliada podem ser melhores.</p>
+<h3>Considerar o estilo de leitura</h3>
+<p>Se o h&aacute;bito for ler em momentos r&aacute;pidos do dia, um modelo compacto pode ser ideal. J&aacute; para quem passa horas estudando, o conforto visual e o acabamento resistente fazem toda a diferen&ccedil;a.</p>
+<h3>Presenteando com a B&iacute;blia</h3>
+<p>Ao presentear, pensar na est&eacute;tica, no acabamento e na vers&atilde;o religiosa do presenteado torna a escolha mais especial. Capas de couro e edi&ccedil;&otilde;es comemorativas costumam ser muito valorizadas.</p>
+<h2>Cuidados Para Conservar A B&iacute;blia</h2>
+<p>Para manter a B&iacute;blia em bom estado por anos, alguns cuidados simples ajudam muito:</p>
+<p>- Evitar contato com &aacute;gua e umidade.</p>
+<p>- Manter em local limpo e protegido do sol direto.</p>
+<p>- Usar marcadores de p&aacute;gina ao inv&eacute;s de dobrar as folhas.</p>
+<p>- Limpar com pano seco e macio quando necess&aacute;rio.</p>
+<h2>Conclus&atilde;o</h2>
+<p>Adquirir uma B&iacute;blia &eacute; uma experi&ecirc;ncia significativa que pode impactar profundamente a vida espiritual e intelectual. Com tantas vers&otilde;es, acabamentos e locais confi&aacute;veis para compra, &eacute; poss&iacute;vel encontrar um exemplar que atenda &agrave;s necessidades pessoais e ofere&ccedil;a uma leitura agrad&aacute;vel e enriquecedora.</p>
+<p>A aten&ccedil;&atilde;o &agrave; qualidade do produto e &agrave; proced&ecirc;ncia do vendedor garante que a aquisi&ccedil;&atilde;o seja segura e satisfat&oacute;ria, proporcionando a voc&ecirc; ou a quem for presenteado um instrumento valioso para o crescimento na f&eacute;. Independentemente da escolha, o importante &eacute; que a Palavra esteja sempre acess&iacute;vel e viva no cora&ccedil;&atilde;o de quem a possui.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        <div class="gs-footer__description" style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted); font-size: 0.95rem; font-family: var(--font-ui);">
+            Um espaço dedicado a compartilhar dicas para mulheres !
+        </div>
+        
+        
+        <div class="gs-footer__copyright">
+            <p>@2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
